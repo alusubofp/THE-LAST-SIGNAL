@@ -1,0 +1,33 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE LAST SIGNAL</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script type="module">
+    try {
+      const vision = await import(
+        "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm"
+      );
+      const visionApi =
+        vision.FilesetResolver && vision.FaceLandmarker
+          ? vision
+          : vision.default;
+      window.vision = visionApi;
+      window.dispatchEvent(new Event("mediapipe-ready"));
+    } catch (error) {
+      console.error("[MediaPipe] module load failed", error);
+    }
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+<body>
+  <main id="game-container">
+    <script src="sketch.js"></script>
+  </main>
+</body>
+</html>
